@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hira Store — متجر المنتجات الرقمية</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js" defer></script>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     NAVBAR
+════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <div class="brand-logo">
+      <span class="logo-icon">⬡</span>
+      <div>
+        <span class="brand-name">Hira Store</span>
+        <span class="brand-sub">المتجر الرقمي</span>
+      </div>
+    </div>
+  </div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#products" class="nav-link active" data-page="products">
+      <i class="fas fa-store"></i> المنتجات
+    </a></li>
+    <li><a href="#rules" class="nav-link" data-page="rules">
+      <i class="fas fa-scroll"></i> القوانين
+    </a></li>
+    <li><a href="#purchases" class="nav-link" data-page="purchases" id="purchasesNavLink">
+      <i class="fas fa-bag-shopping"></i> مشترياتي
+    </a></li>
+    <!-- ADMIN ONLY -->
+    <li class="admin-only hidden" id="adminNavItem">
+      <a href="#admin" class="nav-link admin-link" data-page="admin">
+        <i class="fas fa-shield-halved"></i> لوحة الإدارة
+      </a>
+    </li>
+  </ul>
+
+  <div class="nav-actions">
+    <div id="navUser" class="nav-user hidden">
+      <div class="user-coins">
+        <i class="fas fa-coins"></i>
+        <span id="navCoins">0</span>
+      </div>
+      <div class="user-avatar" id="navAvatar">
+        <img src="" alt="" id="navAvatarImg" />
+        <span id="navUsername"></span>
+      </div>
+      <button class="btn-logout" onclick="logout()">
+        <i class="fas fa-right-from-bracket"></i>
+      </button>
+    </div>
+    <button class="btn-login" id="navLoginBtn" onclick="showPage('login')">
+      <i class="fab fa-discord"></i> تسجيل الدخول
+    </button>
+  </div>
+
+  <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+    <i class="fas fa-bars"></i>
+  </button>
+</nav>
+
+<!-- ════════════════════════════════════
+     PAGE: HERO / HOME
+════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fab fa-discord"></i> منتجات داخل وخارج ديسكورد
+      </div>
+      <h1 class="hero-title">
+        <span class="gradient-text">Hira Store</span>
+      </h1>
+      <p class="hero-desc">
+        متجر إلكتروني للمنتجات الرقمية<br/>داخل وخارج ديسكورد — جودة لا تُضاهى
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('products')">
+          <i class="fas fa-store"></i> تصفح المنتجات
+        </button>
+        <button class="btn-discord" onclick="openDiscord()">
+          <i class="fab fa-discord"></i> انضم للسيرفر
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num" id="statProducts">12</span>
+          <span class="stat-label">منتج</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+          <span class="stat-num" id="statUsers">248</span>
+          <span class="stat-label">مستخدم</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+          <span class="stat-num" id="statSales">1.2K</span>
+          <span class="stat-label">عملية شراء</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card fc1">
+        <i class="fas fa-robot"></i>
+        <span>بوت ديسكورد</span>
+      </div>
+      <div class="floating-card fc2">
+        <i class="fas fa-shield-halved"></i>
+        <span>أدوار سيرفر</span>
+      </div>
+      <div class="floating-card fc3">
+        <i class="fas fa-gem"></i>
+        <span>منتجات حصرية</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════
+     PAGE: LOGIN
+════════════════════════════════════ -->
+<div class="page hidden" id="page-login">
+  <div class="auth-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+  </div>
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <span class="logo-icon-lg">⬡</span>
+        <h2>Hira Store</h2>
+        <p>سجّل دخولك للمتابعة</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchAuthTab('manual')">
+          <i class="fas fa-user"></i> تسجيل يدوي
+        </button>
+        <button class="auth-tab" onclick="switchAuthTab('discord')">
+          <i class="fab fa-discord"></i> عبر ديسكورد
+        </button>
+      </div>
+
+      <!-- Manual Login -->
+      <div class="auth-form" id="authManual">
+        <div class="input-group">
+          <label><i class="fas fa-id-badge"></i> Discord ID</label>
+          <input type="text" id="loginDiscordId" placeholder="أدخل معرف ديسكورد الخاص بك" />
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-user"></i> اسم المستخدم</label>
+          <input type="text" id="loginUsername" placeholder="اسمك في ديسكورد" />
+        </div>
+        <button class="btn-primary full-width" onclick="manualLogin()">
+          <i class="fas fa-arrow-right-to-bracket"></i> دخول
+        </button>
+        <p class="auth-note">
+          <i class="fas fa-info-circle"></i>
+          سيتم التحقق من صلاحياتك تلقائياً
+        </p>
+      </div>
+
+      <!-- Discord OAuth -->
+      <div class="auth-form hidden" id="authDiscord">
+        <div class="discord-login-box">
+          <i class="fab fa-discord discord-big-icon"></i>
+          <p>سيتم توجيهك لصفحة ديسكورد للتحقق من حسابك</p>
+          <button class="btn-discord full-width" onclick="discordLogin()">
+            <i class="fab fa-discord"></i> المتابعة عبر ديسكورد
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PAGE: PRODUCTS
+════════════════════════════════════ -->
+<div class="page hidden" id="page-products">
+  <div class="page-header">
+    <h2><i class="fas fa-store"></i> المنتجات</h2>
+    <p>اكتشف منتجاتنا الرقمية الحصرية</p>
+  </div>
+
+  <div class="products-filters">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">الكل</button>
+    <button class="filter-btn" onclick="filterProducts('bots', this)">
+      <i class="fas fa-robot"></i> بوتات
+    </button>
+    <button class="filter-btn" onclick="filterProducts('roles', this)">
+      <i class="fas fa-shield-halved"></i> أدوار
+    </button>
+    <button class="filter-btn" onclick="filterProducts('digital', this)">
+      <i class="fas fa-gem"></i> رقمي
+    </button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+    <!-- Injected by JS -->
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PAGE: RULES
+════════════════════════════════════ -->
+<div class="page hidden" id="page-rules">
+  <div class="page-header">
+    <h2><i class="fas fa-scroll"></i> القوانين والشروط</h2>
+    <p>يرجى قراءة القوانين قبل الشراء</p>
+  </div>
+  <div class="rules-container">
+    <div class="rule-card">
+      <div class="rule-num">01</div>
+      <div class="rule-content">
+        <h3>سياسة الاسترداد</h3>
+        <p>لا يمكن استرداد العملات بعد الشراء. جميع المبيعات نهائية. في حال وجود مشكلة تقنية يرجى التواصل مع الدعم.</p>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">02</div>
+      <div class="rule-content">
+        <h3>استخدام المنتجات</h3>
+        <p>المنتجات المشتراة للاستخدام الشخصي فقط. يُمنع منعاً باتاً إعادة البيع أو مشاركة المنتجات مع الآخرين.</p>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">03</div>
+      <div class="rule-content">
+        <h3>شحن العملات</h3>
+        <p>يتم شحن العملات حصراً عبر سيرفر ديسكورد الرسمي. لا تثق بأي شخص يدّعي أنه يمثل المتجر خارج السيرفر.</p>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">04</div>
+      <div class="rule-content">
+        <h3>حظر الاحتيال</h3>
+        <p>أي محاولة احتيال أو استغلال للثغرات ستؤدي إلى حظر دائم من المتجر والسيرفر فوراً.</p>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">05</div>
+      <div class="rule-content">
+        <h3>الدعم الفني</h3>
+        <p>للمساعدة، افتح تذكرة دعم في سيرفر ديسكورد. وقت الاستجابة خلال 24 ساعة.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PAGE: MY PURCHASES
+════════════════════════════════════ -->
+<div class="page hidden" id="page-purchases">
+  <div class="page-header">
+    <h2><i class="fas fa-bag-shopping"></i> مشترياتي</h2>
+    <p>جميع منتجاتك الرقمية في مكان واحد</p>
+  </div>
+  <div class="purchases-grid" id="purchasesGrid">
+    <!-- Injected by JS -->
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PAGE: ADMIN
+════════════════════════════════════ -->
+<div class="page hidden" id="page-admin">
+  <div class="page-header">
+    <h2><i class="fas fa-shield-halved"></i> لوحة الإدارة</h2>
+    <p>إدارة المتجر والمستخدمين</p>
+  </div>
+
+  <div class="admin-tabs">
+    <button class="admin-tab-btn active" onclick="switchAdminTab('stats')">
+      <i class="fas fa-chart-line"></i> الإحصائيات
+    </button>
+    <button class="admin-tab-btn" onclick="switchAdminTab('products')">
+      <i class="fas fa-box"></i> المنتجات
+    </button>
+    <button class="admin-tab-btn" onclick="switchAdminTab('users')">
+      <i class="fas fa-coins"></i> عملات المستخدمين
+    </button>
+  </div>
+
+  <!-- Stats Tab -->
+  <div class="admin-panel active" id="adminStats">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <i class="fas fa-shopping-cart"></i>
+        <div>
+          <span class="stat-big" id="totalSales">0</span>
+          <span class="stat-label-sm">إجمالي المبيعات</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <i class="fas fa-users"></i>
+        <div>
+          <span class="stat-big" id="totalUsers">0</span>
+          <span class="stat-label-sm">المستخدمين</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <i class="fas fa-coins"></i>
+        <div>
+          <span class="stat-big" id="totalCoinsInCirc">0</span>
+          <span class="stat-label-sm">عملات في التداول</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <i class="fas fa-box"></i>
+        <div>
+          <span class="stat-big" id="totalProductsCount">0</span>
+          <span class="stat-label-sm">منتجات نشطة</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="recent-sales-table">
+      <h3><i class="fas fa-clock-rotate-left"></i> آخر المشتريات</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>المستخدم</th>
+            <th>المنتج</th>
+            <th>السعر</th>
+            <th>التاريخ</th>
+          </tr>
+        </thead>
+        <tbody id="recentSalesBody">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Products Tab -->
+  <div class="admin-panel hidden" id="adminProducts">
+    <div class="admin-section-header">
+      <h3>إدارة المنتجات</h3>
+      <button class="btn-primary" onclick="showAddProductModal()">
+        <i class="fas fa-plus"></i> إضافة منتج
+      </button>
+    </div>
+    <div class="admin-products-list" id="adminProductsList">
+      <!-- Injected -->
+    </div>
+  </div>
+
+  <!-- Users / Coins Tab -->
+  <div class="admin-panel hidden" id="adminUsers">
+    <h3>إدارة عملات المستخدمين</h3>
+    <div class="coins-manager">
+      <div class="input-group">
+        <label><i class="fas fa-id-badge"></i> Discord ID للمستخدم</label>
+        <input type="text" id="adminTargetUser" placeholder="أدخل Discord ID" />
+      </div>
+      <div class="input-group">
+        <label><i class="fas fa-coins"></i> العملات</label>
+        <input type="number" id="adminCoinAmount" placeholder="الكمية" min="0" />
+      </div>
+      <div class="coin-actions">
+        <button class="btn-success" onclick="adminAddCoins()">
+          <i class="fas fa-plus"></i> إضافة
+        </button>
+        <button class="btn-danger" onclick="adminRemoveCoins()">
+          <i class="fas fa-minus"></i> خصم
+        </button>
+        <button class="btn-secondary" onclick="adminSetCoins()">
+          <i class="fas fa-pen"></i> تعيين
+        </button>
+      </div>
+    </div>
+    <div class="users-coins-table">
+      <h3><i class="fas fa-users"></i> جميع المستخدمين</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>المستخدم</th>
+            <th>Discord ID</th>
+            <th>العملات</th>
+            <th>المشتريات</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="usersTableBody">
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     MODAL: ADD PRODUCT
+════════════════════════════════════ -->
+<div class="modal-overlay hidden" id="addProductModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><i class="fas fa-plus-circle"></i> إضافة منتج جديد</h3>
+      <button onclick="closeModal('addProductModal')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="input-group">
+        <label>اسم المنتج</label>
+        <input type="text" id="pName" placeholder="اسم المنتج" />
+      </div>
+      <div class="input-group">
+        <label>الوصف</label>
+        <textarea id="pDesc" placeholder="وصف مختصر للمنتج" rows="3"></textarea>
+      </div>
+      <div class="input-group">
+        <label>السعر (عملات)</label>
+        <input type="number" id="pPrice" placeholder="السعر بالعملات" min="1" />
+      </div>
+      <div class="input-group">
+        <label>التصنيف</label>
+        <select id="pCategory">
+          <option value="bots">بوتات</option>
+          <option value="roles">أدوار</option>
+          <option value="digital">رقمي</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>رابط الصورة (اختياري)</label>
+        <input type="text" id="pImage" placeholder="https://..." />
+      </div>
+      <div class="input-group">
+        <label>محتوى المنتج (سري)</label>
+        <textarea id="pContent" placeholder="الرابط أو المحتوى الذي سيُرسل للمشتري" rows="2"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('addProductModal')">إلغاء</button>
+      <button class="btn-primary" onclick="addProduct()">
+        <i class="fas fa-check"></i> إضافة
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     MODAL: PRODUCT DETAIL / BUY
+════════════════════════════════════ -->
+<div class="modal-overlay hidden" id="buyModal">
+  <div class="modal modal-product">
+    <button class="modal-close-abs" onclick="closeModal('buyModal')">
+      <i class="fas fa-xmark"></i>
+    </button>
+    <div class="product-modal-img" id="buyModalImg"></div>
+    <div class="product-modal-body">
+      <div class="product-modal-badge" id="buyModalCat"></div>
+      <h2 id="buyModalName"></h2>
+      <p id="buyModalDesc"></p>
+      <div class="product-modal-price">
+        <i class="fas fa-coins"></i>
+        <span id="buyModalPrice"></span>
+        <span>عملة</span>
+      </div>
+      <div class="product-modal-balance">
+        رصيدك: <b id="buyModalBalance">0</b> عملة
+      </div>
+      <button class="btn-primary full-width" id="buyModalBtn" onclick="confirmBuy()">
+        <i class="fas fa-bag-shopping"></i> شراء الآن
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     TOAST
+════════════════════════════════════ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ════════════════════════════════════
+     DISCORD COINS NOTICE
+════════════════════════════════════ -->
+<div class="modal-overlay hidden" id="discordNotice">
+  <div class="modal modal-notice">
+    <div class="notice-icon"><i class="fab fa-discord"></i></div>
+    <h3>رصيد غير كافٍ!</h3>
+    <p>عملاتك لا تكفي لشراء هذا المنتج.<br/>لشحن العملات، يرجى الذهاب إلى سيرفر ديسكورد واستخدام أوامر البوت.</p>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('discordNotice')">إغلاق</button>
+      <button class="btn-discord" onclick="openDiscord()">
+        <i class="fab fa-discord"></i> الذهاب للسيرفر
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
